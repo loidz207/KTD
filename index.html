@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn thi Trắc nghiệm Kỹ thuật Điện — 139 câu &amp; Đề trộn 40 câu ngẫu nhiên</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="btn-brand" class="brand" type="button" title="Về trang chủ">
+          <span class="brand-logo" aria-hidden="true">KTĐ</span>
+          <span class="brand-text">
+            <strong>Kỹ thuật Điện — Ôn thi Cuối kỳ</strong>
+            <small>139 câu trắc nghiệm • Đề trộn 40 câu ngẫu nhiên</small>
+          </span>
+        </button>
+
+        <div class="topbar-actions">
+          <span id="exam-timer" class="timer-pill hidden">⏱ 60:00</span>
+
+          <div id="quiz-header-stats" class="header-stats hidden">
+            <span class="stat-chip stat-correct" title="Số câu đúng">
+              <span class="dot"></span><span id="hdr-correct">0</span>
+            </span>
+            <span class="stat-chip stat-wrong" title="Số câu sai">
+              <span class="dot"></span><span id="hdr-wrong">0</span>
+            </span>
+          </div>
+
+          <button id="btn-top-exam40" class="btn btn-primary btn-sm" type="button" title="Tạo nhanh bộ đề trộn 40 câu ngẫu nhiên từ 139 câu">
+            ⚡ Đề trộn 40 câu
+          </button>
+
+          <button id="btn-theme" class="icon-btn" type="button" title="Đổi giao diện sáng / tối" aria-label="Đổi giao diện sáng / tối">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-progress-bar" class="progress-rail hidden">
+        <div id="quiz-progress-fill" class="progress-rail-fill"></div>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="container">
+      <section class="hero">
+        <div>
+          <span class="hero-badge">Trọn bộ 139 câu cuối kỳ • Đủ hình vẽ &amp; lời giải chi tiết</span>
+          <h1>Ôn thi Trắc nghiệm<br /><span>Kỹ thuật Điện</span></h1>
+          <p>
+            Hỗ trợ đầy đủ <strong>câu 1 đáp án &amp; câu nhiều đáp án đúng</strong>,
+            bộ đề thi thử <strong>trộn 40 câu ngẫu nhiên từ 139 câu</strong>, đảo đáp án thông minh,
+            giải thích công thức chi tiết và lưu tiến độ tự động.
+          </p>
+        </div>
+
+        <div class="hero-stats-card">
+          <div class="stat-block">
+            <span class="stat-value" id="home-done">0/139</span>
+            <span class="stat-label">Đã làm</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-value text-correct" id="home-correct">0</span>
+            <span class="stat-label">Đúng</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-value text-wrong" id="home-wrong">0</span>
+            <span class="stat-label">Sai</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-value" id="home-accuracy">—</span>
+            <span class="stat-label">Chính xác</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured 40-Question Random Exam Generator -->
+      <section class="exam40-card">
+        <div class="exam40-top">
+          <div>
+            <h2 class="exam40-title">
+              ⚡ Bộ đề thi thử trộn 40 câu ngẫu nhiên
+              <span class="q-multi-pill">40 / 139 câu</span>
+            </h2>
+            <p class="exam40-desc">
+              Mỗi lần bấm tạo đề sẽ rút ngẫu nhiên 40 câu không trùng trong 139 câu, đảo thứ tự đáp án,
+              bấm giờ thi thật, chấm thang điểm 10 và giải thích chi tiết từng câu sau khi nộp bài.
+            </p>
+          </div>
+          <button id="btn-start-exam40" class="btn btn-primary" type="button">
+            🎲 Trộn &amp; Thi thử 40 câu ngay →
+          </button>
+        </div>
+
+        <div class="exam40-controls">
+          <div class="exam40-field">
+            <label for="exam40-draw-mode">Cách rút 40 câu</label>
+            <select id="exam40-draw-mode">
+              <option value="random">Ngẫu nhiên hoàn toàn trong 139 câu</option>
+              <option value="balanced">Phân bổ đều theo 6 chuyên đề</option>
+            </select>
+          </div>
+
+          <div class="exam40-field">
+            <label for="exam40-time">Thời gian làm bài</label>
+            <select id="exam40-time">
+              <option value="45">45 phút</option>
+              <option value="60" selected>60 phút (Chuẩn cuối kỳ)</option>
+              <option value="90">90 phút</option>
+              <option value="0">Không giới hạn thời gian</option>
+            </select>
+          </div>
+
+          <div class="exam40-field">
+            <label for="exam40-multi-mode">Chế độ câu nhiều đáp án</label>
+            <select id="exam40-multi-mode">
+              <option value="hint">Hiện nhãn câu nhiều đáp án đúng</option>
+              <option value="stealth">Thi thật (chọn nhiều mọi câu, ẩn số đáp án)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="exam40-history" class="exam40-history hidden"></div>
+      </section>
+
+      <!-- Practice Settings Bar -->
+      <section class="settings-bar">
+        <label class="toggle-pill">
+          <input type="checkbox" id="opt-shuffle-questions" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Đảo câu hỏi</span>
+        </label>
+
+        <label class="toggle-pill" title="Tự động giữ nguyên thứ tự cho các câu gắn nhãn theo hình vẽ a), b), c)">
+          <input type="checkbox" id="opt-shuffle-options" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Đảo đáp án</span>
+        </label>
+
+        <label class="toggle-pill" title="Dùng ô chọn nhiều (checkbox) cho MỌI câu hỏi và ẩn gợi ý số đáp án đúng">
+          <input type="checkbox" id="opt-stealth-multi" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Chọn nhiều mọi câu (ẩn gợi ý)</span>
+        </label>
+
+        <label class="toggle-pill">
+          <input type="checkbox" id="opt-auto-next" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Tự chuyển câu (khi đúng)</span>
+        </label>
+
+        <div class="settings-spacer"></div>
+
+        <button id="btn-reset-all" class="btn btn-ghost btn-sm" type="button">Đặt lại tiến độ</button>
+      </section>
+
+      <!-- All Questions + Wrong + Multi-Answer Practice Banner -->
+      <section class="all-banner">
+        <div>
+          <h2>Ôn luyện trọn bộ 139 câu (hiện đáp án &amp; giải thích ngay)</h2>
+          <p>Học toàn bộ 139 câu theo thứ tự hoặc đảo ngẫu nhiên, luyện riêng câu nhiều đáp án đúng hay các câu từng làm sai.</p>
+        </div>
+        <div class="all-banner-actions">
+          <button id="btn-practice-multi" class="btn btn-outline btn-sm" type="button">
+            ☑ Câu nhiều đáp án (<span id="multi-count">0</span>)
+          </button>
+          <button id="btn-practice-wrong" class="btn btn-outline btn-sm hidden" type="button">
+            Ôn lại câu sai (<span id="wrong-count">0</span>)
+          </button>
+          <button id="btn-start-all" class="btn btn-primary btn-sm" type="button">
+            Bắt đầu 139 câu →
+          </button>
+        </div>
+      </section>
+
+      <!-- Chapters -->
+      <h2 class="section-heading">Ôn tập theo 6 chuyên đề Kỹ thuật điện</h2>
+      <section id="chapter-grid" class="chapter-grid"></section>
+    </main>
+
+    <!-- QUIZ / EXAM40 WORKSPACE VIEW -->
+    <main id="view-workspace" class="workspace-layout hidden">
+      <div>
+        <div class="quiz-topbar-row">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button id="btn-back-home" class="btn btn-outline btn-sm" type="button">← Trang chủ</button>
+            <span id="session-title" class="quiz-session-title"></span>
+          </div>
+          <span id="session-counter" class="q-orig-pill">Câu 1 / 40</span>
+        </div>
+
+        <article id="question-card" class="question-card"></article>
+
+        <p class="kbd-hint">
+          Phím tắt: <strong>1–4</strong> chọn đáp án • <strong>Enter</strong> kiểm tra / câu tiếp • <strong>← / →</strong> chuyển câu
+        </p>
+      </div>
+
+      <aside class="side-panel">
+        <h3>
+          <span id="side-title">Danh sách câu hỏi</span>
+          <span id="side-progress" style="color:var(--primary)">0/40</span>
+        </h3>
+        <div id="nav-grid" class="nav-grid"></div>
+        <div id="side-legend" class="side-legend"></div>
+        <div id="side-actions" class="side-actions"></div>
+      </aside>
+    </main>
+
+    <!-- SUMMARY & REVIEW VIEW -->
+    <main id="view-summary" class="container hidden"></main>
+  </div>
+
+  <script src="diagrams.js"></script>
+  <script src="questions_part1.js"></script>
+  <script src="questions_part2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
