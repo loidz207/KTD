@@ -195,7 +195,7 @@ window.KTD_QUESTIONS_P1 = [
   },
   {
     id: 14, chapter: 2,
-    question: "Xác định sự thay đổi của các dòng sau khi ngắt khóa $K$ (trên nhánh $BC$ của tải đối xứng $R$ nối $\\Delta$). Tìm câu sai? <em>(Câu có nhiều đáp án đúng)</em>",
+    question: "Xác định sự thay đổi của các dòng sau khi ngắt khóa $K$ (trên nhánh $BC$ của tải đối xứng $R$ nối $\\Delta$). Tìm các câu sai?",
     options: [
       "$I_A$ giảm",
       "$I_B$ tăng",
@@ -229,7 +229,7 @@ window.KTD_QUESTIONS_P1 = [
   },
   {
     id: 17, chapter: 4,
-    question: "Động cơ không đồng bộ 3 pha có ký hiệu $Y/\\Delta - 380/220\\text{ V}$ (bản in ghi $\\Delta/Y - 380/220\\text{ V}$) làm việc với lưới điện $U_d = 220\\text{ V}$. Khi mở máy dây quấn stato được nối $Y$. Xác định dòng mở máy dây, dòng mở máy pha và mômen mở máy của động cơ. Tìm câu sai? <em>(Câu có nhiều đáp án đúng)</em>",
+    question: "Động cơ không đồng bộ 3 pha có ký hiệu $Y/\\Delta - 380/220\\text{ V}$ (bản in ghi $\\Delta/Y - 380/220\\text{ V}$) làm việc với lưới điện $U_d = 220\\text{ V}$. Khi mở máy dây quấn stato được nối $Y$. Xác định dòng mở máy dây, dòng mở máy pha và mômen mở máy của động cơ. Tìm các câu sai?",
     options: [
       "Dòng mở máy pha giảm $\\sqrt{3}$ lần; dòng mở máy dây giảm $3$ lần",
       "Dòng mở máy pha giảm $3$ lần; mômen mở máy dây giảm $3$ lần",
@@ -299,15 +299,15 @@ window.KTD_QUESTIONS_P1 = [
   },
   {
     id: 23, chapter: 1,
-    question: "Hỏi sự thay đổi của chỉ số các đồng hồ như thế nào khi $f$ tăng, biết $U = \\text{const}$? Tìm câu sai?",
+    question: "Hỏi sự thay đổi của chỉ số các đồng hồ như thế nào khi $f$ tăng, biết $U = \\text{const}$? Tìm các câu sai?",
     options: [
       "Oát kế tăng",
       "Vôn kế giảm",
       "$I_2$ tăng",
       "$I_1$ giảm"
     ],
-    answers: [1],
-    explanation: "Vôn kế mắc trực tiếp song song với hai cực nguồn $U = \\text{const}$ nên chỉ số Vôn kế luôn <strong>không đổi</strong> (B sai). Khi $f$ tăng, $X_C$ giảm $\\Rightarrow I_2$ tăng $\\Rightarrow$ chỉ số Oát kế $P = I_2^2 R$ tăng."
+    answers: [1, 3],
+    explanation: "Khi $f$ tăng: $X_C = \\dfrac{1}{2\\pi f C}$ giảm $\\Rightarrow I_2 = \\dfrac{U}{\\sqrt{R^2+X_C^2}}$ <strong>tăng</strong> (C đúng) $\\Rightarrow$ chỉ số Oát kế $P = I_2^2 R$ <strong>tăng</strong> (A đúng) và Vôn kế mắc song song $R$ đo $U_V = I_2 R$ cũng <strong>tăng</strong> (nên <strong>B sai</strong>). Đồng thời $I_1$ là dòng <strong>tổng</strong> ($\\dot{I}_1 = \\dot{I}_2 + \\dot{I}_3$, chỉ có $I_3 = U/X_L$ luôn giảm): khi $f$ tăng vượt quá tần số cộng hưởng song song thì $I_1$ <strong>tăng</strong> chứ không luôn giảm (nên <strong>D cũng sai</strong>; PDF gốc chỉ tô vàng B)."
   },
   {
     id: 24, chapter: 1,
@@ -493,7 +493,7 @@ window.KTD_QUESTIONS_P1 = [
       "$M_{\\max} = 259{,}5\\text{ Nm}$"
     ],
     answers: [0],
-    explanation: "$M_{\\text{đm}} = \\dfrac{9550\\times 22}{1461} = 143{,}8\\text{ Nm} \\Rightarrow M_{\\text{mở}} = 1{,}2\\times 143{,}8\\times 0{,}95^2 = 155{,}7\\text{ Nm}$ (B đúng). Với tỉ số đề cho $I_{\\text{mở}}/I_{\\text{đm}} = 2$ thì $I_{\\text{mở}} = 2\\times 40{,}36\\times 0{,}95 = 76{,}7\\text{ A} \\neq 268{,}4\\text{ A}$ (A sai)."
+    explanation: "$M_{\\text{đm}} = \\dfrac{9550\\times 22}{1461} = 143{,}8\\text{ Nm} \\Rightarrow M_{\\text{mở}} = 1{,}2\\times 143{,}8\\times 0{,}95^2 = 155{,}7\\text{ Nm}$ (B đúng); với hệ số quá tải mômen chuẩn $M_{\\max}/M_{\\text{đm}} = 1{,}8$ thì $M_{\\max} \\approx 259\\text{ Nm}$ (C đúng). Còn với tỉ số đề cho $I_{\\text{mở}}/I_{\\text{đm}} = 2$ thì $I_{\\text{mở}} = 2\\times 40{,}36\\times 0{,}95 = 76{,}7\\text{ A} \\neq 268{,}4\\text{ A}$ (A sai)."
   },
   {
     id: 40, chapter: 5,

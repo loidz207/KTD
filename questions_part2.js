@@ -287,7 +287,7 @@ window.KTD_QUESTIONS_P2 = [
   },
   {
     id: 95, chapter: 1,
-    question: "Tính số đo của Ampe kế. Biết $u = 180\\sin\\omega t$ (hoặc $U = 180\\text{ V}$); $X_{C1} = X_{C2} = X_{C3} = 3\\,\\Omega;\\; X_L = 9\\,\\Omega$. Tìm câu đúng?",
+    question: "Tính số đo của Ampe kế. Biết $U = 180\\text{ V}$ (bản in PDF ghi thiếu $\\sqrt{2}$ thành $u = 180\\sin\\omega t$); $X_{C1} = X_{C2} = X_{C3} = 3\\,\\Omega;\\; X_L = 9\\,\\Omega$. Tìm câu đúng?",
     options: [
       "$20\\text{ A}$",
       "$60\\text{ A}$",
@@ -692,15 +692,15 @@ window.KTD_QUESTIONS_P2 = [
   {
     id: 130, chapter: 3,
     noShuffleOptions: true,
-    question: "Mạch từ máy biến áp được chế tạo: (1) Bằng thép kỹ thuật điện (a, b); (2) Cán thành những lá mỏng cách điện (c, d). Tìm câu sai?",
+    question: "Mạch từ máy biến áp được chế tạo: (1) Bằng thép kỹ thuật điện (A, B); (2) Cán thành những lá mỏng cách điện (C, D). Tìm các câu sai?",
     options: [
       "[1 - Thép kỹ thuật điện] Để giảm tổn hao sắt từ trong máy điện",
       "[1 - Thép kỹ thuật điện] Để giảm tổn hao Phucô",
       "[2 - Cán lá mỏng cách điện] Để giảm tổn hao từ trễ",
       "[2 - Cán lá mỏng cách điện] Để giảm tổn hao Phucô"
     ],
-    answers: [2],
-    explanation: "Cán lõi thép thành lá mỏng ghép cách điện chỉ để <strong>giảm tổn hao dòng điện xoáy Phucô</strong>, không làm giảm tổn hao từ trễ (tổn hao từ trễ giảm nhờ chọn vật liệu thép kỹ thuật điện có vòng trễ hẹp)."
+    answers: [1, 2],
+    explanation: "Trong cách phân chia 2 ý của câu hỏi: (1) Dùng <strong>thép kỹ thuật điện</strong> chủ yếu để giảm tổn hao từ trễ và tổn hao sắt từ (A đúng, B gán nhầm mục đích sang Phucô); (2) <strong>Cán thành lá mỏng ghép cách điện</strong> để giảm tổn hao dòng xoáy Phucô (D đúng, C sai vì không giảm từ trễ). Do đó cả B và C đều sai (PDF gốc chỉ tô vàng C)."
   },
   {
     id: 131, chapter: 6,
@@ -728,7 +728,7 @@ window.KTD_QUESTIONS_P2 = [
   },
   {
     id: 133, chapter: 2,
-    question: "Hỏi các dòng điện thay đổi như thế nào sau khi đóng khóa $K$ (mắc thêm $R_1$ song song nhánh $AC$ của tải $\\Delta$ thuần trở $R$)? Tìm câu sai? <em>(Câu có nhiều đáp án đúng)</em>",
+    question: "Hỏi các dòng điện thay đổi như thế nào sau khi đóng khóa $K$ (mắc thêm $R_1$ song song nhánh $AC$ của tải $\\Delta$ thuần trở $R$)? Tìm các câu sai?",
     options: [
       "$I_A$ tăng",
       "$I_B$ tăng",

@@ -316,8 +316,8 @@
     arr(24, 28, 24, 124, RED, 1.6) + txt(36, 78, "U", 11.5, RED) +
     meter(76, 28, "W") + ln(76, 40, 76, 124, 1.2) + dot(76, 124) +
     openArr(136, 28, "r", BLUE) + txt(136, 20, "I₁", 11, BLUE) +
-    // V meter
-    ln(146, 28, 146, 124) + meter(146, 76, "V") + dot(146, 28) + dot(146, 124) +
+    // V meter across R + A2 (connected below C at y=60 to bottom rail y=124, matching PDF p.5)
+    ln(146, 60, 198, 60) + ln(146, 60, 146, 124) + meter(146, 92, "V") + dot(198, 60) + dot(146, 124) +
     // Branch 2: C + R + A2
     ln(198, 28, 198, 124) + capV(198, 48, "C", -15) + resV(198, 80, "R", 12, 24) + meter(198, 110, "A₂", 11) +
     txt(213, 98, "I₂", 10.5, BLUE) + dot(198, 28) + dot(198, 124) +

@@ -470,9 +470,14 @@
           <span class="q-orig-pill">Câu gốc #${q.id} • ${ch ? ch.code : ""}</span>
           ${multiBadge}
         </div>
-        <button type="button" id="btn-flag" class="flag-btn ${isFlagged ? "active" : ""}">
-          ${isFlagged ? "⚑ Đã đánh dấu" : "⚐ Phân vân"}
-        </button>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <button type="button" id="btn-toggle-stealth" class="flag-btn ${session.stealthMulti ? "active" : ""}" title="Bật để dùng ô chọn nhiều (checkbox) trên MỌI câu hỏi">
+            ${session.stealthMulti ? "☑ Chọn nhiều mọi câu: BẬT" : "☐ Chọn nhiều mọi câu"}
+          </button>
+          <button type="button" id="btn-flag" class="flag-btn ${isFlagged ? "active" : ""}">
+            ${isFlagged ? "⚑ Đã đánh dấu" : "⚐ Phân vân"}
+          </button>
+        </div>
       </div>
 
       <div class="q-prompt">${q.question}</div>
@@ -861,6 +866,11 @@
       gradePracticeQuestion(q);
       return;
     }
+    if (e.target.closest("#btn-toggle-stealth")) {
+      session.stealthMulti = !session.stealthMulti;
+      renderWorkspace();
+      return;
+    }
     if (e.target.closest("#btn-flag")) {
       const q = session.items[session.currentIndex].question;
       session.flagged[q.id] = !session.flagged[q.id];
@@ -961,10 +971,29 @@
 
   // ===== Boot =====
   applyTheme();
-  renderHome();
+  const urlQ = Number(new URLSearchParams(window.location.search).get("q"));
+  const targetIdx = urlQ ? allQuestions.findIndex((q) => q.id === urlQ) : -1;
+  if (targetIdx >= 0) {
+    session = {
+      kind: "practice",
+      title: `Ôn tập 139 câu (đang xem Câu #${urlQ})`,
+      items: buildSessionItems(allQuestions.slice(), state.settings.shuffleOptions),
+      currentIndex: targetIdx,
+      selections: {},
+      submitted: {},
+      flagged: {},
+      stealthMulti: state.settings.stealthMulti,
+      examConfig: null,
+      startedAt: Date.now(),
+      remainingSec: null,
+      reviewFilter: "all"
+    };
+    switchView("workspace");
+    renderWorkspace();
+  } else {
+    renderHome();
+  }
   window.addEventListener("load", () => {
-    if (session && !views.workspace.classList.contains("hidden")) {
-      renderMath(el("question-card"));
-    }
+    renderMath(document.body);
   });
 })();

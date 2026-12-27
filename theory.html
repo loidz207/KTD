@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Lý thuyết &amp; Tổng hợp Công thức Kỹ thuật Điện (9 Chương + Slide BKHN)</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Theory Page Specific Styles */
+    .theory-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .theory-hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .theory-hero h1 span { color: var(--primary); }
+    .theory-hero p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+
+    .slide-callout {
+      background: var(--accent-bg);
+      border: 1.5px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--accent-text);
+    }
+    .slide-callout strong { font-weight: 800; }
+
+    .theory-controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .theory-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+    .search-input-wrap input {
+      width: 100%;
+      padding: 10px 38px 10px 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.14s;
+    }
+    .search-input-wrap input:focus { border-color: var(--primary); background: var(--surface); }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .search-clear:hover { background: var(--surface-2); color: var(--text); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .f-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+    .f-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .f-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .f-chip.chip-slide {
+      border-color: var(--accent-border);
+      background: var(--accent-bg);
+      color: var(--accent-text);
+    }
+    .f-chip.chip-slide.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .theory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .chapter-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 -4px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+    .chapter-divider h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .chapter-divider .part-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s;
+    }
+    .topic-card.is-slide-only {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-bg) 0%, var(--surface) 90px);
+    }
+    .topic-card.is-mastered {
+      border-left: 5px solid var(--correct);
+    }
+
+    .topic-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .topic-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .slide-only-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--accent);
+      color: #fff;
+    }
+    .source-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .topic-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .master-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.13s;
+    }
+    .master-btn:hover { border-color: var(--correct); color: var(--correct); }
+    .master-btn.active {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #fff;
+    }
+
+    .essence-box {
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 0.92rem;
+      line-height: 1.62;
+      margin-bottom: 14px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+    .formula-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      overflow-x: auto;
+    }
+    .formula-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .formula-math {
+      font-size: 0.96rem;
+      padding: 4px 0 6px;
+      overflow-x: auto;
+    }
+    .formula-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 6px;
+      margin-top: 4px;
+    }
+
+    .theory-svg-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+    }
+    .theory-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .apply-box {
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      font-size: 0.89rem;
+      line-height: 1.6;
+    }
+    .apply-box-title {
+      font-weight: 800;
+      color: var(--correct);
+      margin-bottom: 5px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .apply-box ul { margin: 0; padding-left: 18px; }
+    .apply-box li { margin-bottom: 4px; }
+
+    .pitfall-box {
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+    .pitfall-box strong { color: var(--wrong); }
+
+    .related-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+    .q-link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-decoration: none;
+      transition: all 0.13s;
+    }
+    .q-link-pill:hover { background: var(--primary); color: #fff; }
+
+    /* Compact Formula-Only Mode */
+    body.formula-compact .essence-box,
+    body.formula-compact .apply-box,
+    body.formula-compact .pitfall-box,
+    body.formula-compact .theory-svg-wrap {
+      display: none;
+    }
+    body.formula-compact .topic-card { padding: 14px 18px; }
+
+    /* Floating Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 50;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 1.15rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.18s;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    @media (max-width: 780px) {
+      .theory-hero { grid-template-columns: 1fr; }
+      .formula-grid { grid-template-columns: 1fr; }
+      .topic-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="index.html" class="brand" style="text-decoration:none" title="Về trang chủ trắc nghiệm">
+          <span class="brand-logo" aria-hidden="true">KTĐ</span>
+          <span class="brand-text">
+            <strong>Lý thuyết &amp; Công thức Kỹ thuật Điện</strong>
+            <small>Đủ 9 chương Slide BKHN • Gắn nhãn kiến thức ngoài 139 câu</small>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <a href="index.html" class="btn btn-outline btn-sm">📝 139 Câu &amp; Đề 40 câu</a>
+          <button id="btn-theme" class="icon-btn" type="button" title="Đổi giao diện sáng / tối" aria-label="Đổi giao diện sáng / tối">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="theory-hero">
+        <div>
+          <span class="hero-badge">EE2010 / EE2012 • Tổng hợp từ 9 Slide Viện Điện BKHN + 139 câu</span>
+          <h1>Ôn Lý thuyết &amp; <span>Công thức 9 Chương</span></h1>
+          <p>
+            Trình bày theo bản chất dễ hiểu, đầy đủ <strong>bảng công thức + mẹo áp dụng nhanh + bẫy trắc nghiệm</strong>,
+            bổ sung trọn vẹn các phần <strong>chỉ có trong Slide bài giảng mà chưa xuất hiện trong 139 câu</strong>.
+          </p>
+        </div>
+
+        <div class="hero-stats-card">
+          <div class="stat-block">
+            <span class="stat-value" id="th-total">0</span>
+            <span class="stat-label">Chuyên đề</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-value" style="color:var(--accent)" id="th-slide-only">0</span>
+            <span class="stat-label">✨ Mới từ Slide</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-value text-correct" id="th-mastered">0</span>
+            <span class="stat-label">Đã nắm vững</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide-callout">
+        <div>
+          <strong>✨ Đừng bỏ sót kiến thức thi chỉ có trong Slide!</strong>
+          Dòng điện vòng (Ch.3), Nguồn không sin sóng hài $k$ (Ch.3), Đo 2 Oát kế &amp; Dịch chuyển trung tính $\dot{U}_{O'O}$ (Ch.4),
+          Độ biến thiên điện áp $\Delta U\%$ &amp; $\eta_{\max}$ MBA (Ch.7), $s_k / M_{\max}$ &amp; Điều chỉnh tốc độ ĐCKĐB (Ch.8),
+          Đặc tính góc $P(\theta), Q(\theta)$ &amp; Máy bù đồng bộ (Ch.9), Chuyển đổi Động cơ $\leftrightarrow$ Máy phát 1 chiều (Ch.10).
+        </div>
+        <button id="btn-jump-slide-only" class="btn btn-amber btn-sm" type="button">
+          ✨ Lọc riêng phần Slide mới →
+        </button>
+      </section>
+
+      <section class="theory-controls">
+        <div class="theory-search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input id="th-search" type="text" placeholder="Tìm nhanh công thức, định luật... (vd: kloss, 2 oat ke, dong vong, delta U, khong sin, tu kich)" autocomplete="off" />
+            <button id="th-search-clear" class="search-clear hidden" type="button" title="Xóa tìm kiếm">✕</button>
+          </div>
+
+          <label class="toggle-pill" title="Ẩn phần giải thích dài, chỉ hiển thị gọn các khung công thức để nhẩm nhanh trước giờ thi">
+            <input type="checkbox" id="opt-compact-formula" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">⚡ Chỉ hiện công thức nhanh</span>
+          </label>
+        </div>
+
+        <div class="filter-row" id="th-scope-filters">
+          <button type="button" class="f-chip active" data-scope="all">Tất cả 9 chương</button>
+          <button type="button" class="f-chip chip-slide" data-scope="slideOnly">✨ Bổ sung từ Slide (chưa có trong 139 câu)</button>
+          <button type="button" class="f-chip" data-scope="part1">Phần I: Mạch điện (Ch.1–4)</button>
+          <button type="button" class="f-chip" data-scope="part2">Phần II: Máy điện (Ch.6–10)</button>
+          <button type="button" class="f-chip" data-scope="unmastered">Chưa nắm vững</button>
+          <button type="button" class="f-chip" data-scope="mastered">✓ Đã nắm vững</button>
+        </div>
+
+        <div class="filter-row" id="th-chapter-filters"></div>
+      </section>
+
+      <div id="th-result-info" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;font-weight:600"></div>
+      <section id="th-list" class="theory-list"></section>
+    </main>
+
+    <button id="btn-back-top" class="back-to-top" type="button" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+  </div>
+
+  <script src="theory_data.js"></script>
+  <script src="theory.js"></script>
+</body>
+</html>
